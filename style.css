@@ -1,3 +1,4 @@
+/* Fuente unificada */
 * {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
@@ -6,12 +7,12 @@
 }
 
 body {
-    /* CAMBIO: Agregamos la foto de fondo */
+    /* Fondo con imagen y capa oscura */
     background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-            url('ia.jpg'); 
+                url('ia.jpg'); 
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* La imagen se queda fija al hacer scroll */
+    background-attachment: fixed;
     
     display: flex;
     flex-direction: column; 
@@ -21,20 +22,26 @@ body {
     padding: 20px;
 }
 
+/* CAJA PRINCIPAL TRANSPARENTE */
 .main-container {
-    background: rgba(255, 255, 255, 0.95); /* Un blanco con ligera transparencia */
+    background: rgba(255, 255, 255, 0.1); /* Bajado de 0.15 a 0.1 */
+    backdrop-filter: blur(15px); /* Un poco más de desenfoque para compensar */
+    -webkit-backdrop-filter: blur(15px);
+    
     padding: 40px;
     border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde más sutil */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
     width: 100%;
     max-width: 550px;
     text-align: center;
 }
 
 h1 {
-    color: #2c3e50;
+    color: white; /* Cambiado a blanco para que resalte */
     font-size: 2.5rem;
     margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 }
 
 .input-box {
@@ -47,7 +54,8 @@ input {
     flex: 1;
     padding: 15px;
     font-size: 1.1rem;
-    border: 2px solid #ddd;
+    background: rgba(255, 255, 255, 0.9); /* Input casi sólido para que sea legible */
+    border: none;
     border-radius: 10px;
     outline: none;
 }
@@ -61,20 +69,26 @@ input {
     border-radius: 10px;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.3s;
 }
 
-/* Tareas y Botón Eliminar */
+#btnAgregar:hover {
+    background-color: #2980b9;
+}
+
+/* ELEMENTOS DE LA LISTA TRANSPARENTES */
 li {
     list-style: none;
-    background: #fff;
+    background: rgba(0, 0, 0, 0.2); /* Bajado de 0.3 a 0.2 */
     margin-bottom: 15px;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-radius: 12px;
-    border: 1px solid #eee;
+    border: 1px solid rgba(255, 255, 255, 0.05);
     font-size: 1.2rem;
+    color: white;
 }
 
 .btn-borrar {
@@ -88,16 +102,61 @@ li {
     font-weight: bold;
 }
 
-/* SECCIÓN CREADOR (Más grande y clara sobre el fondo oscuro) */
+/* SECCIÓN CREADOR */
 .creditos {
     margin-top: 40px; 
-    color: white; /* Color blanco para que se vea sobre la foto */
-    font-size: 2rem; /* Letra bien grande como pediste */
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Sombra para legibilidad */
+    color: white;
+    font-size: 2rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
 }
 
 .creditos a {
     color: #3498db;
     text-decoration: none;
     font-weight: bold;
+}
+
+/* Media Query para tlfns */
+@media (max-width: 600px) {
+    
+    body {
+        padding: 10px; 
+    }
+
+    .main-container {
+        width: 95%;     
+        padding: 20px;  
+    }
+
+    h1 {
+        font-size: 1.8rem; 
+        margin-bottom: 20px;
+    }
+
+    .input-box {
+        flex-direction: column; 
+        gap: 10px;
+    }
+
+    input, #btnAgregar {
+        width: 100%;   
+        font-size: 1rem;
+    }
+
+    li {
+        padding: 15px;  
+        font-size: 1rem;
+        flex-direction: column; 
+        gap: 10px;
+    }
+
+    .btn-borrar {
+        width: 100%;    
+        padding: 10px;
+    }
+
+    .creditos {
+        font-size: 1.4rem; 
+        margin-top: 30px;
+    }
 }
